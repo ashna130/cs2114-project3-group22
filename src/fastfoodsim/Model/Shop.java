@@ -86,8 +86,8 @@ public class Shop
      * Calls update for every observer
      */
     private void notifyObservers() {
-        String display;
-        display = "Cafe: " + cafe + "\n Mobile: " + mobile;
+        String display = "Cafe:\n" + cafe + "\n\nMobile Line\n" + mobile;
+        
         for(Observer o : observers) {
             o.update(display);
         }

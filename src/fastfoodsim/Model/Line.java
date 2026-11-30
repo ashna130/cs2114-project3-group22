@@ -123,6 +123,22 @@ public class Line<T>
         return head.getData();
     }
 
+    // ----------------------------------------------------------
+    /**
+     * Place a description of your method here.
+     * @param index The index of the entry you wish to peek at
+     * @return Order the order at the specified index
+     */
+    public Order peek(int index) {
+        if(size == 0 || index > size - 1) {
+            return null;
+        }
+        Node<Order> current = head;
+        for(int i = 0; i < index; i++) {
+            current = current.next;
+        }
+        return current.getData();
+    }
 
     /**
      * Returns the number of orders in line.
@@ -151,10 +167,23 @@ public class Line<T>
     {
         if (size == 0)
         {
-            return "Empty Line";
+            return " - (empty line)";
         }
 
-        return peek().toString();
+        String toString = " - " + peek();
+        for(int i = 1; i < size(); i++) {
+            if(i >= 5) {
+                toString += "\n - ...";
+                i = size();
+                break;
+            }
+            Order currentOrder = peek(i);
+            if(currentOrder != null) {
+                toString += "\n - " + currentOrder;
+            }
+        }
+        
+        return toString;
     }
 
 

@@ -31,6 +31,7 @@ public class WindowView extends JFrame implements Observer {
     private JLabel currentOrder;
     private JLabel numberOfOrders;
     private JLabel title;
+    public static final String NL = System.getProperty("line.separator");  
     
     // ----------------------------------------------------------
     /**
@@ -46,7 +47,7 @@ public class WindowView extends JFrame implements Observer {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         Color backgroundColor = new Color(37, 86, 46);
-        Color textColor = new Color(77, 43, 50);
+        Color textColor = new Color(177, 143, 150);
         Color buttonColor = new Color(25, 51, 45);
         Color buttonText = new Color(122, 72, 65);
         getContentPane().setBackground(backgroundColor);
@@ -82,12 +83,18 @@ public class WindowView extends JFrame implements Observer {
         buttonRemove.setBackground(buttonColor);
         buttonRemove.setForeground(buttonText);
         
+        JTextArea textArea = new JTextArea(5, 20);
+        JScrollPane scrollPane = new JScrollPane(textArea); 
+        textArea.setEditable(false);
+        textArea.append("Hello world");
+        
         add(numberOfOrders, BorderLayout.NORTH);
         add(currentOrder, BorderLayout.CENTER);
         add(buttonInPersonOrder, BorderLayout.EAST);
         add(buttonMobileOrder, BorderLayout.WEST);
         add(buttonRemove, BorderLayout.SOUTH);
         add(title, BorderLayout.NORTH);
+        
         setVisible(true);
     }
     
@@ -102,7 +109,8 @@ public class WindowView extends JFrame implements Observer {
     
     @Override
     public void update(String display) {
-        currentOrder.setText(display);
+        String formattedDisplay = ("<html>" + display.replaceAll("\n", "<br/>") + "</html>");
+        currentOrder.setText(formattedDisplay);
         //todo
         timer.restart();
         inputLock = true;
