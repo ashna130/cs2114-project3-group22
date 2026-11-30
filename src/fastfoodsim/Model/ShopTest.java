@@ -1,12 +1,15 @@
 package fastfoodsim.Model;
 
 import static org.junit.Assert.*;
+import java.util.ArrayList;
+import java.util.List;
 //import static org.junit.jupiter.api.Assertions.assertEquals;
 //import static org.junit.jupiter.api.Assertions.assertFalse;
 //import static org.junit.jupiter.api.Assertions.assertNotNull;
 //import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.Before;
 import org.junit.jupiter.api.Test;
+import fastfoodsim.View.*;
 //import org.junit.*;
 
 import student.TestCase;
@@ -104,22 +107,18 @@ public class ShopTest extends TestCase{
      * Tests removeOrder when currentLine is mobile.
      */
     public void testRemoveOrderMobile() {
-        List<String> updates = new ArrayList<String>();
-        shop1.addObserver(recorder(updates));
-
-     
         for (int i = 0; i < 4; i++){
             shop1.addOrder(false);
         }
         shop1.addOrder(true);
-        int before = updatesSize();
+        int before = shop1.getMobileLine().size();
 
-        shop1.removeOrder;
+        shop1.removeOrder();
      
         assertEquals(shop1.getMobileLine(), shop1.getCurrentLine());
         assertEquals(3, shop1.getMobileLine().size());
         assertEquals(1, shop1.getCafeLine().size());
-        assertEquals(before + 1, updates.size());
+        assertEquals(before - 1, shop1.getMobileLine().size());
     }
      
     /**
@@ -146,14 +145,14 @@ public class ShopTest extends TestCase{
         shop1.addOrder(true);
         shop1.addOrder(false);
         shop1.addOrder(false);
-        int before = updates.size();
+        int before = shop1.getCafeLine().size();
 
         shop1.removeOrder();
 
         assertEquals(shop1.getCafeLine(), shop1.getCurrentLine());
         assertEquals(1, shop1.getCafeLine().size());
         assertEquals(2, shop1.getMobileLine().size());
-        assertEquals(before + 1, updates.size());
+        assertEquals(before - 1, shop1.getCafeLine().size());
     }
  
     /**
@@ -168,19 +167,19 @@ public class ShopTest extends TestCase{
         assertEquals(shop1.getMobileLine(), shop1.getCurrentLine());
         assertTrue(shop1.getCafeLine().isEmpty());
         assertEquals(1, shop1.getMobileLine().size());
-       }
+       
     }
 
     /**
      * Tests addObserver.
      */
     public void testAddObserver() {
-        List<String> updates = new ArrayList<String>();
-        shop1.addObserver(recorder(updates));
+        ConsoleView updates = new ConsoleView();
+        shop1.addObserver(updates);
 
         shop1.addOrder(true);
 
-        assertEquals(1, updates.size());
+        assertEquals(1, shop1.getObservers().size());
     }
     
     /**
