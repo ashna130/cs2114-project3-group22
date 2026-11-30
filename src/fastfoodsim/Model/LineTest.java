@@ -5,8 +5,8 @@ package fastfoodsim.Model;
 //import static org.junit.jupiter.api.Assertions.assertNotNull;
 //import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.Before;
-import org.junit.jupiter.api.Test;
-//import org.junit.*;
+import org.junit.Test;
+import static org.junit.Assert.*;
 
 import student.TestCase;
  
@@ -14,12 +14,12 @@ import student.TestCase;
  * Tests for the Line class. 
  */
 
-public class LineTest extends TestCase{
+public class LineTest {
     private Line<Order> line;
     private Order order1;
     private Order order2;
 
-    //@Before
+    @Before
     public void setUp() {
         //System.out.println("Running setUp()");
         line = new Line<Order>();
@@ -30,7 +30,7 @@ public class LineTest extends TestCase{
     /**
      * Tests size when line is empty.
      */
-    //@Test
+    @Test
     public void testSizeEmpty() {
         assertTrue(line.isEmpty());
         assertEquals(0, line.size());
@@ -157,7 +157,7 @@ public class LineTest extends TestCase{
     @Test
     public void testToStringEmpty() {
         assertTrue(line.isEmpty());
-        assertEquals("Empty Line", line.toString());
+        assertEquals(" - (empty line)", line.toString());
     }
 
     /**
@@ -168,8 +168,8 @@ public class LineTest extends TestCase{
         line.enqueue(order1);
         line.enqueue(order2);
         assertFalse(line.isEmpty());
-        assertEquals(order1.toString(), line.toString());
+        assertEquals(" - " + order1.toString() + "\n - " + order2.toString(), line.toString());
         line.deque();
-        assertEquals(order2.toString(), line.toString());
+        assertEquals(" - " + order2.toString(), line.toString());
     }
 }
