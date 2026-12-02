@@ -1,0 +1,12 @@
+What changed from the spec, and why?
+- Most of what changed from the spec was changed in order to accomodate stretch goals. A new class, Shop, was added in order to manage multiple lines, which required a lot of changes from other classes. Additionally, a few variables were added to WindowView in order to make the display look more visually appealing.
+What does “separation of concerns” mean to you after this project?
+- Separation of concerns means splitting code into pieces that ensures each part only has one job. This way, if something goes wrong, it is easy to track down and fix.
+Where did keeping the model and view apart pay off?
+- Keeping the model and view apart helped when we needed to have multiple views attached to the same model and when we added the Shop class. It was easy to implement the extra view, since the view didn't hold any data. Additionally, we barely needed to change the model to account for this, only changing it to reference a different class.
+What did adding your D4 feature reveal about your design — and what would you draw differently if you started over?
+- Starting over, I might have been a bit more ambitious and planned for more stretch goals.
+Where did MVC feel like overhead, and how did you handle it?
+- It felt overbearing and unnecessary at first, but became very helpful once the project started becoming larger. We handled it by referencing the example we were given.
+How did your approach to using GenAI shift across all three projects? (Draw on your GenAI notes from each deliverable.
+- I did not personally use GenAI over each project. The GenAI use I saw from my teammates usually caused issues for the project and gave me more work fixing the mistakes that they could not because they were too reliant on GenAI. Many people in class say it saves time, but my personal experience with it was very annoying and cost me a lot of time.
