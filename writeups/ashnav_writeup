@@ -1,5 +1,6 @@
 # Write Up - Ashna Velikath
 
+
 1. What changed from the spec, and why?
 
 In the spec, we planned out the code for one queue, meaning we had the model-view interaction logic (like notifyObservers(), addObservers()) in the Line class. However, when we added the Shop class, we moved that logic to this class. We also added ShopController, which had very similar logic to the LineController class. Additionally, some of the code in the view classes changed to display both queues on the screen. Overall, most changes from spec revolved around this stretch goal.
@@ -7,25 +8,25 @@ In the spec, we planned out the code for one queue, meaning we had the model-vie
 
 2. What does “separation of concerns” mean to you after this project?
 
-Separation of concerns still means splitting up the different aspects of the program (like the UI classes, the driver, and the model).
+Separation of concerns still means splitting up the different aspects of the program (like the UI classes, the driver, and the model). However, now I can understand that while these are separate, they still work together and should be adjusted accordingly.
 
 
 3. Where did keeping the model and view apart pay off?
 
-
+Keeping them separate helped a lot when we were planning out the design and starting up the repo, since it helped us understand what parts did what (like Line being in charge of the model, WindowView being in chage of the GUI, etc). Additionally, I think it helped me when I starting writing the tests, since I could figure out how to write the tests and edge cases based on the purpose of the class as well.
 
 
 4. What did adding your D4 feature reveal about your design — and what would you draw differently if you started over?
 
-
+Adding the D4 feature (multiple queues/Shop class) made us take a second look at the way we wrote our model and queue. Line had the notifyObservers() and addObservers() methods originally, and the former method had a little more code than our final product. I think having to adjust for the additional queue and moving the code helped us find a more efficient way to deal with the model-view boundary and reach our stretch goals. I think if we started over, the new code should be used in the Line class, just without the mobile line.
 
 
 5. Where did MVC feel like overhead, and how did you handle it?
 
-
+Having these aspects separate meant that every time we changed something about one of our features, we had to make changes throughout all the other classes and folders. At times, this felt a bit overwhelming and confusing, but consistent communication and splitting up tasks by the sections helped.
 
 
 6. How did your approach to using GenAI shift across all three projects? (Draw on your GenAI notes from each deliverable.)
 
-
+I used significantly less GenAI during this project thanks to the example code and slides provided. I also had more communication with this group than my previous groups, which made me able to ask others to look over my code with more ease and confidence. I would say that there were times when not using GenAI was challenging, like when there were issues with testing, but I think this helped me understand my code better and become more confident in coding. In the future, I think this will make me use GenAI more productively.
 
