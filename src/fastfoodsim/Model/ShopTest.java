@@ -36,7 +36,7 @@ public class ShopTest extends TestCase{
     public void testDecideLineCafeEmpty() {
         assertTrue(shop1.getCafeLine().isEmpty());
         shop1.decideLine();
-        assertEquals(shop1.getCafeLine(), shop1.getCurrentLine());
+        assertEquals(shop1.getMobileLine(), shop1.getCurrentLine());
     }
     
     /**
