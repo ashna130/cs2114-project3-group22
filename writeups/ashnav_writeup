@@ -13,7 +13,7 @@ Separation of concerns still means splitting up the different aspects of the pro
 
 3. Where did keeping the model and view apart pay off?
 
-Keeping them separate helped a lot when we were planning out the design and starting up the repo, since it helped us understand what parts did what (like Line being in charge of the model, WindowView being in chage of the GUI, etc). Additionally, I think it helped me when I starting writing the tests, since I could figure out how to write the tests and edge cases based on the purpose of the class as well.
+Keeping them separate helped a lot when we were planning out the design and starting up the repo, since it helped us understand what parts did what (like Line being in charge of the model, WindowView being in charge of the GUI, etc). Additionally, I think it helped me when I starting writing the tests, since I could figure out how to write the tests and edge cases based on the purpose of the class as well.
 
 
 4. What did adding your D4 feature reveal about your design — and what would you draw differently if you started over?
